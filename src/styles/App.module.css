@@ -1,0 +1,165 @@
+:root {
+  --bg: #0f172a;
+  /* slate-900 */
+  --muted: #cbd5e1;
+  /* slate-300 */
+  --text: #e5e7eb;
+  /* gray-200 */
+  --accent: #22d3ee;
+  /* cyan-400 */
+  --ring: #38bdf8;
+  /* sky-400 */
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {}
+
+.logo {
+  height: 82px;
+  margin: 10px;
+
+}
+
+body {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  align-content: center;
+  background: radial-gradient(1000px 600px at 10% -10%, rgba(56, 189, 248, 0.08), transparent),
+    radial-gradient(1000px 600px at 110% 10%, rgba(34, 211, 238, 0.06), transparent),
+    var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial;
+  line-height: 1.45;
+  background-image: url("../src/assets/fondoPage.jpg");
+  background-size: auto;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-position: right;
+  background-color: #f5f7de;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: -1;
+}
+
+
+.app {
+  max-width: 1100px;
+  padding: 24px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 28px;
+  letter-spacing: .2px;
+  color: white;
+}
+
+.subtitle {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.searchLabel {
+  display: contents;
+}
+
+.searchInput {
+  width: 170%;
+  max-width: 420px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  outline: none;
+  transition: box-shadow .15s ease, border-color .15s ease, background .15s ease;
+  backdrop-filter: blur(6px);
+
+}
+
+.searchInput::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.searchInput:focus {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.main {
+  min-height: 60vh;
+}
+
+.status,
+.error,
+.empty {
+  margin-top: 24px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow);
+}
+
+.error {
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.empty {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Accesibilidad */
+.visuallyHidden {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
